@@ -1,0 +1,8 @@
+======Purpose of this Directory: Global State Management======
+- React Context providers are used for managing the global application state
+- AuthContext.js:
+    - This file manages user authentication state such as: login, logout, user data
+    - Functions for login and logout
+- AppContext.js:
+    - This file Manages the application data such as: products, favorites, cart, filters
+    - Functions for adding/removing products, favoriting, adding/removing to cart, checkout, etc.

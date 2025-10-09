@@ -1,0 +1,18 @@
+.home-page{
+    padding: 1rem;
+}
+
+.page-header{
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.page-header h2{
+    color: #0055a0;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p{
+    color: #666;
+    font-size: 1.1rem;
+}
