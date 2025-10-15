@@ -1,0 +1,5 @@
+Hooks: Hooks are special functions that let us "hook into" React features
+Custom Hook:
+    - A reuasable function that contains stateful logic
+    - Can use other React hooks (like useContext, useState, etc.)
+    - Always starts with "use"
