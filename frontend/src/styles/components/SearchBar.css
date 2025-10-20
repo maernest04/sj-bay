@@ -1,0 +1,20 @@
+.search-bar {
+    margin-bottom: 1rem;
+}
+
+.search-input {
+    /* Make the input take full width but limit max width */
+    width: 100%;
+    max-width: 400px;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Responsive adjustments to ensure usability on smaller screens */
+@media (max-width: 768px) {
+    .search-input {
+        max-width: 100%;
+    }
+}
