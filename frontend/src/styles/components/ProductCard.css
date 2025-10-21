@@ -1,0 +1,127 @@
+.product-card {
+    background: white;
+    border-radius: 8px;
+    /* Overflow is hidden to ensure child elements do not exceed the card boundaries */
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-cover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.favorite-btn.favorited {
+    color: red;
+}
+
+.favorite-btn:hover {
+    background-color: #f8f8f8;
+}
+
+/* Product Info Section */
+.product-info {
+    padding: 1rem;
+}
+
+/* Product Title */
+.product-info h3 {
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.price {
+    font-weight: bold;
+    color: #0055a0;
+    font-size: 1.2rem;
+    margin: 0,5rem 0;
+}
+
+.category {
+    background: #eee;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    /* Ensure category label does not take full width */
+    display: inline-block;
+    margin: 0.5rem 0;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.description {
+    color: #666;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.seller, .posted-date {
+    font-size: 0.9rem;
+    color: #888;
+    margin: 0.2rem 0;
+}
+
+.product-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.add-to-cart-btn, .edit-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.add-to-cart-btn {
+    background: #0055a0;
+    color: white;
+}
+
+.add-to-cart-btn:hover {
+    background: #003d73;
+}
+
+.edit-btn {
+    background: #ffcb05;
+    color: #0055a0;
+}
+
+.edit-btn:hover {
+    background: #e6b800;
+}
