@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../contexts/AppContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { categories } from '../../utils/constants';
 import '../../styles/components/ProductForm.css';
 
 function ProductForm({ product, onSubmit, onCancel }) {
-    const { user } = useApp();
+    const { user } = useAuth();
     const [title, setTitle] = useState('');
     const [price, setPrice] = useState('');
     const [category, setCategory] = useState(categories[1]);

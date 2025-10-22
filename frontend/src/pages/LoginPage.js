@@ -1,14 +1,14 @@
 import React from 'react';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import Login from '../components/auth/Login';
-import '../styles/AuthPage.css';
+import '../styles/pages/AuthPage.css';
 
 function LoginPage() {
     const { user } = useAuth();
 
     if(user) {
-        return <Redirect to="/" />;
+        return <Navigate to="/" />;
     }
 
     return (

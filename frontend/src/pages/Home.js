@@ -1,7 +1,7 @@
 import React from 'react';
 import ProductFilters from '../components/products/ProductFilters';
 import ProductList from '../components/products/ProductList';
-import '../styles/Home.css';
+import '../styles/pages/Home.css';
 
 function Home() {
     return (

@@ -98,7 +98,7 @@ export function AppProvider({children}){
         // Assign a new ID and posted date to the product
         const newProduct = {
             ...product, // Spread the product details
-            id: Math.max(...products.map(p => p.id)) + 1, // Generate new ID
+            id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1, // Generate new ID
             postedDate: new Date().toISOString().split('T')[0] // Current date in YYYY-MM-DD format
         };
         // Add the new product to the beginning of the products array
@@ -122,7 +122,7 @@ export function AppProvider({children}){
         const updatedProducts = products.filter(product => product.id !== productId); // Remove the product
         setProducts(updatedProducts);
         // Also remove from favorites list if it was favorited
-        setFavorites(favorites.filter(id => id !== productID));
+        setFavorites(favorites.filter(id => id !== productId));
     };
 
     // Function to add a product to the cart

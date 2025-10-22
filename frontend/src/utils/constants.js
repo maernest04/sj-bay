@@ -43,13 +43,23 @@ export const initialProducts = [
     },
     {
         id: 5,
-        title: 'Desk Lamp',
-        price: 25,
+        title: '180Hz Monitor',
+        price: 300,
         category: 'Electronics',
-        description: 'LED desk lamp with adjustable brightness.',
+        description: 'Used for about a month. Good condition.',
         image: 'https://via.placeholder.com/300x300.png?text=Desk+Lamp',
         seller: 'liam.jones@sjsu.edu',
         postedDate: '2023-04-14'
+    },
+    {
+        id: 6,
+        title: 'Essentials Hoodie',
+        price: 50,
+        category: 'Clothing',
+        description: 'Worn throughout 1 year. Good condition. Will be washed before handing off.',
+        image: 'https://via.placeholder.com/300x300.png?text=Essentials+Hoodie',
+        seller: 'benjamin.dover@sjsu.edu',
+        postedDate: '2025-10-21'
     }
 ];
 

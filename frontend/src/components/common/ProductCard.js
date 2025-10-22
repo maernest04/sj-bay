@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../../hooks/useAuth';
-import { useApp } from '../../hooks/useApp';
-import '../styles/components/ProductCard.css';
+import { useAuth } from '../../contexts/AuthContext';
+import { useApp } from '../../contexts/AppContext';
+import '../../styles/components/ProductCard.css';
 
 function ProductCard({ product }) {
     const { user } = useAuth();
@@ -50,3 +50,5 @@ function ProductCard({ product }) {
         </div>
     );
 }
+
+export default ProductCard;

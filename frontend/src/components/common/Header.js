@@ -1,5 +1,5 @@
 import React, { use } from 'react';
-import { Link, useHistory } from 'react-router-dom'; // Used for navigation
+import { Link, useNavigate } from 'react-router-dom'; // Used for navigation
 import { useAuth } from '../../contexts/AuthContext'; // Used for authentication state
 import { useApp } from '../../contexts/AppContext'; // Used for global app state
 import '../../styles/components/Header.css';
@@ -10,7 +10,7 @@ function Header() {
     // Destructure favorites and cart from AppContext
     const { favorites, cart } = useApp();
     // Get history object for navigation
-    const history = useHistory();
+    const history = useNavigate();
 
     const handleLogout = async () => {
         logout();

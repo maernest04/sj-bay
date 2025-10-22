@@ -1,5 +1,5 @@
 import React from "react";
-import { Redirect, useHistory, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useApp } from '../contexts/AppContext';
 import ProductForm from "../components/products/ProductForm";
@@ -7,13 +7,13 @@ import ProductForm from "../components/products/ProductForm";
 function EditProductPage() {
     const { user } = useAuth();
     const { products, editProduct } = useApp();
-    const history = useHistory();
+    const history = useNavigate();
     const { id } = useParams();
     const productId = parseInt(id);
 
     // If user is not logged in, then redirect to user login page
     if(!user) {
-        return <Redirect to="/login" />;
+        return <Navigate to="/login" />;
     }
 
     const product = products.find(p => p.id === productId);

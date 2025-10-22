@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from "./contexts/AuthContext";
 import { AppProvider } from "./contexts/AppContext";
 import Header from './components/common/Header';
@@ -21,15 +21,15 @@ function App() {
           <div className="App">
             <Header />
             <main>
-              <Switch>
-                <Route exact path="/" component={Home} />
-                <Route path="/login" component={LoginPage} />
-                <Route path="/register" component={RegisterPage} />
-                <Route path="/favorites" component={FavoritesPage} />
-                <Route path="/add-product" component={AddProductPage} />
-                <Route path="/edit-product/:id" component={EditProductPage} />
-                <Route path="/cart" component={CartPage} />
-              </Switch>
+              <Routes>
+                <Route exact path="/" element={<Home />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/favorites" element={<FavoritesPage />} />
+                <Route path="/add-product" element={<AddProductPage />} />
+                <Route path="/edit-product/:id" element={<EditProductPage />} />
+                <Route path="/cart" element={<CartPage />} />
+              </Routes>
             </main>
           </div>
         </Router>

@@ -1,20 +1,26 @@
 import React from "react";
-import { Redirect, useHistory } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useApp } from '../contexts/AppContext';
 import ProductForm from '../components/products/ProductForm';
 
 function AddProductPage() {
-    const { user } = useAuth();
+    const { user } = useAuth();     // Get current user form
     const { addProduct } = useApp();
-    const history = useHistory();
+    const history = useNavigate();
 
     // If user is not logged in, then redirect to user login page
     if(!user) {
-        return <Redirect to="/login" />;
+        return <Navigate to="/login" />;
     }
 
     const handleSubmit = (productData) => {
+        // Attach user info to product before saving
+        const newProduct = {
+            ...productData,
+            seller: user?.name || user?.email || "Unknown Seller",
+            sellerEmail: user?.email || "unknown@sjsu.edu",
+        };
         addProduct(productData);
         history.push('/');
     };
