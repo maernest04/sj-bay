@@ -13,6 +13,8 @@ function ProductForm({ product, onSubmit, onCancel }) {
     const [image, setImage] = useState('');
     const [errors, setErrors] = useState({});
 
+    const MAX_DESCRIPTION_LENGTH = 200;
+
     useEffect(() => {
         if (product) {
             setTitle(product.title);
@@ -29,9 +31,19 @@ function ProductForm({ product, onSubmit, onCancel }) {
         if(!title.trim()) newErrors.title = 'Title is required';
         if(!price || parseFloat(price) <= 0) newErrors.price = 'Valid price is required';
         if(!description.trim()) newErrors.description = 'Description is required';
+        if(description.length > MAX_DESCRIPTION_LENGTH) {
+            newErrors.description = `Description must be less than ${MAX_DESCRIPTION_LENGTH} characters`
+        }
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
+    };
+
+    const handleDescriptionChange = (e) => {
+        const value = e.target.value;
+        if(value.length <= MAX_DESCRIPTION_LENGTH){
+            setDescription(value);
+        }
     };
 
     const handleSubmit = (e) => {
@@ -95,14 +107,20 @@ function ProductForm({ product, onSubmit, onCancel }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="description">Description</label>
+                    <label htmlFor="description">
+                        Description ({description.length}/{MAX_DESCRIPTION_LENGTH} characters)
+                    </label>
                     <textarea
                         id="description"
                         value={description}
-                        onChange={(e) => setDescription(e.target.value)}
+                        onChange={handleDescriptionChange}
                         rows="4"
                         className={errors.description ? 'error' : ''}
+                        placeholder={`Enter product description (max ${MAX_DESCRIPTION_LENGTH} characters)`}
                     />
+                    <div className="character-count">
+                        {description.length}/{MAX_DESCRIPTION_LENGTH}
+                    </div>
                     {errors.description && <span className="error-text">{errors.description}</span>}
                 </div>
 

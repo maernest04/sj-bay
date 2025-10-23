@@ -7,7 +7,7 @@ import ProductForm from '../components/products/ProductForm';
 function AddProductPage() {
     const { user } = useAuth();     // Get current user form
     const { addProduct } = useApp();
-    const history = useNavigate();
+    const navigate = useNavigate();
 
     // If user is not logged in, then redirect to user login page
     if(!user) {
@@ -22,12 +22,19 @@ function AddProductPage() {
             sellerEmail: user?.email || "unknown@sjsu.edu",
         };
         addProduct(productData);
-        history.push('/');
+        navigate('/');
     };
+
+    const handleCancel = () => {
+        navigate(-1);
+    }
 
     return (
         <div className="add-product-page">
-            <ProductForm onSubmit={handleSubmit} />
+            <ProductForm
+                onSubmit={handleSubmit}
+                onCancel={handleCancel}
+            />
         </div>
     );
 }

@@ -123,6 +123,8 @@ export function AppProvider({children}){
         setProducts(updatedProducts);
         // Also remove from favorites list if it was favorited
         setFavorites(favorites.filter(id => id !== productId));
+        // Also remove from cart if it was in the cart
+        setCart(cart.filter(item => item.id !== productId));
     };
 
     // Function to add a product to the cart

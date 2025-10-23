@@ -10,12 +10,12 @@ function Header() {
     // Destructure favorites and cart from AppContext
     const { favorites, cart } = useApp();
     // Get history object for navigation
-    const history = useNavigate();
+    const navigate = useNavigate();
 
     const handleLogout = async () => {
         logout();
         // Redirect to home page after logout
-        history.push('/');
+        navigate('/');
     };
 
     return (

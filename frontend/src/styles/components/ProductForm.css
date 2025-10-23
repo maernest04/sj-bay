@@ -31,19 +31,36 @@
 }
 
 .form-group input,
-.form-group select,
-.form-group textarea {
+.form-group select {
     padding: 0.8rem;
     border: 1px solid #ddd;
     border-radius: 4px;
     font-size: 1rem;
 }
 
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
 .form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.form-group select:focus {
     outline: none;
     border-color: #0055a0;
+}
+
+/* Style for when approaching character limit */
+.form-group textarea:focus{
+    border-color: #0055a0;
+}
+
+/* Warning color when near limit */
+.form-group textarea.warning{
+    border-color: #ffc107;
+}
+
+.form-group textarea.error {
+    border-color: #dc3545;
 }
 
 .form-group input.error,
@@ -89,6 +106,13 @@
 
 .cancel-btn:hover {
     background: #e0e0e0;
+}
+
+.character-count {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.25rem;
 }
 
 @media (max-width: 768px) {

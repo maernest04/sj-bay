@@ -6,10 +6,16 @@ import '../../styles/components/ProductCard.css';
 
 function ProductCard({ product }) {
     const { user } = useAuth();
-    const { toggleFavorite, favorites, addToCart } = useApp();
+    const { toggleFavorite, favorites, addToCart, removeProduct } = useApp();
 
     const isFavorite = favorites.includes(product.id);
     const isOwner = user && user.email === product.seller;
+
+    const handleDelete = () => {
+        if(window.confirm('Are you sure you want to delete this listing?')){
+            removeProduct(product.id);
+        }
+    };
 
     return (
         <div className="product-card">
@@ -41,9 +47,17 @@ function ProductCard({ product }) {
                         </button>
                     )}
                     {isOwner && (
-                        <Link to={`/edit-product/${product.id}`}>
-                            <button className="edit-btn">Edit</button>
-                        </Link>
+                        <div className="owner-action">
+                            <Link to={`/edit-product/${product.id}`}>
+                                <button className="edit-btn">Edit</button>
+                            </Link>
+                            <button
+                                className="delete-btn"
+                                onClick={handleDelete}
+                            >
+                                Delete
+                            </button>
+                        </div>
                     )}
                 </div>
             </div>

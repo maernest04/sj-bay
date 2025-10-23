@@ -7,7 +7,7 @@ import ProductForm from "../components/products/ProductForm";
 function EditProductPage() {
     const { user } = useAuth();
     const { products, editProduct } = useApp();
-    const history = useNavigate();
+    const navigate = useNavigate();
     const { id } = useParams();
     const productId = parseInt(id);
 
@@ -28,11 +28,11 @@ function EditProductPage() {
 
     const handleSubmit = (updatedProduct) => {
         editProduct(productId, updatedProduct);
-        history.push('/');
+        navigate('/');
     };
 
     const handleCancel = () => {
-        history.goBack();
+        navigate(-1);
     };
 
     return (
