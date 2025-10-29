@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import '../../styles/components/Auth.css';
 
@@ -9,12 +9,22 @@ function Register({ onRegisterSuccess }) {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const { login } = useAuth();
+    const { register } = useAuth();
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsLoading(true);
         setError('');
+
+        // Email and pass validation checks
+        console.log('Email value:', email, 'Type:', typeof email);
+        console.log('Password value:', password, 'Type:', typeof password);
+
+        if (typeof email !== 'string' || typeof password !== 'string') {
+            setError('Invalid input format');
+            return;
+        }
 
         // Validation
         if(!email || !password || !confirmPassword) {
@@ -41,21 +51,24 @@ function Register({ onRegisterSuccess }) {
             return;
         }
 
-        try{
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1000));
-
-            // For demo purposes: just log the user in without real registration
-            login({ email, name: email.split('@')[0]});
-
-            if (onRegisterSuccess){
-                onRegisterSuccess();
+        try {
+            await register(email, password);
+            navigate('/');
+        } catch (err) {
+            // Handling Firebase auth errors
+            if(err.code === 'auth/email-already-in-use'){
+                setError('This email is already registered. Please login instead.');
+            } else if (err.code === 'auth/weak-password'){
+                setError('Password should be at least 6 characters');
+            } else if (err.code === 'auth/invalid-email'){
+                setError('Invalid email address');
+            } else {
+                setError('Failed to create account. Please try again.');
             }
-        } catch (err){
-            setError('Failed to rgister. Please try again.');
         } finally {
             setIsLoading(false);
         }
+
     };
 
     return (
@@ -84,7 +97,7 @@ function Register({ onRegisterSuccess }) {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
                 />
-                <button type="submit" disable={isLoading}>
+                <button type="submit" disabled={isLoading}>
                     {isLoading ? 'Registering...' : 'Register'}
                 </button>
             </form>

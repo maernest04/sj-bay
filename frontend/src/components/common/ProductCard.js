@@ -9,7 +9,10 @@ function ProductCard({ product }) {
     const { toggleFavorite, favorites, addToCart, removeProduct } = useApp();
 
     const isFavorite = favorites.includes(product.id);
-    const isOwner = user && user.email === product.seller;
+    const isOwner = user && (
+        user.email === product.seller ||
+        user.email === product.sellerEmail
+    );
 
     const handleDelete = () => {
         if(window.confirm('Are you sure you want to delete this listing?')){

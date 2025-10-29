@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import '../../styles/components/Auth.css';
 
@@ -9,6 +10,7 @@ function Login({ onLoginSuccess }) {
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const { login } = useAuth();
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -28,18 +30,20 @@ function Login({ onLoginSuccess }) {
             return;
         }
 
-        try{
-            // Simulating API call
-            await new Promise(resolve => setTimeout(resolve, 1000));
-
-            // For demo, just log the user in without real authentication
-            login({ email, name: email.split('@')[0]});
-
-            if(onLoginSuccess) {
-                onLoginSuccess();
-            }
+        try {
+            await login(email, password);
+            navigate('/');
         } catch (err) {
-            setError('Failed to login. Please try again.');
+            // Handle Firebase auth errors
+            if (err.code === 'auth/user-not-found') {
+                setError('No account found with this email. Please register.');
+            } else if (err.code === 'auth/wrong-password') {
+                setError('Incorrect password. Please try again.');
+            } else if (err.code === 'auth/invalid-email') {
+                setError('Invalid email address');
+            } else {
+                setError('Failed to login. Please try again.');
+            }
         } finally {
             setIsLoading(false);
         }

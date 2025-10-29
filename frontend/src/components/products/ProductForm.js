@@ -57,7 +57,9 @@ function ProductForm({ product, onSubmit, onCancel }) {
             category,
             description: description.trim(),
             image: image || 'https://via.placeholder.com/200x200.png?text=Product+Image',
-            seller: user.email
+            seller: user.email,
+            sellerEmail: user.email,
+            contact: user.email
         };
 
         onSubmit(productData);

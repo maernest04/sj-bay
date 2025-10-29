@@ -1,6 +1,7 @@
 // Managing user authentication state
 
 import React, {createContext, useState, useContext, useEffect} from 'react';
+import { registerUser, loginUser, logoutUser, onAuthStateChangedListener } from '../firebase/auth';
 
 const AuthContext = createContext();
 
@@ -12,33 +13,83 @@ export function useAuth(){
 // AuthProvider component to wrap around the app
 export function AuthProvider({children}){
     const [user, setUser] = useState(null); // User state to hold authenticated user info
+    const [loading, setLoading] = useState(true);
 
-    // On component mount, check for existing user session
-    useEffect(() => {
-        // Check if user data exists in localStorage on app load
-        const savedUser = localStorage.getItem('sj-bayUser');
-        if(savedUser){
-            setUser(JSON.parse(savedUser)); // Parse and set user from localStorage
+    // Register new user
+    const register = async (email, password) => {
+        try {
+            const firebaseUser = await registerUser(email, password);
+
+            // Create user profile in Firestore
+            await fetch('/api/users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    uid: firebaseUser.uid,
+                    email: firebaseUser.email,
+                    name: firebaseUser.email.split('@')[0],
+                    createdAt: new Date().toISOString()
+                }),
+            });
+
+            return firebaseUser;
+        } catch (error) {
+            console.error('Registration error:', error);
+            throw error;
         }
-    }, []); // Empty dependency array ensures this runs only once on mount
+    };
 
-    // Function to handle user login
-    const login = (userData) => {
-        setUser(userData);
-        localStorage.setItem('sj-bayUser', JSON.stringify(userData));
+    // Login user
+    const login = async (email, password) => {
+        try {
+            const firebaseUser = await loginUser(email, password);
+            return firebaseUser;
+        } catch (error) {
+            console.error('Login error:', error);
+            throw error;
+        }
     };
 
     // Function to handle user logout
-    const logout = () => {
-        setUser(null);
-        localStorage.removeItem('sj-bayUser');
+    const logout = async () => {
+        try {
+            await logoutUser();
+            setUser(null);
+        } catch (error) {
+            console.error('Logout error:', error);
+            throw error;
+        }
     };
+
+    // Listen for auth state changes
+    useEffect(() => {
+        const unsubscribe = onAuthStateChangedListener(async (firebaseUser) => {
+            if(firebaseUser) {
+                // User is signed in
+                const userData = {
+                    uid: firebaseUser.uid,
+                    email: firebaseUser.email,
+                    name: firebaseUser.displayName || firebaseUser.email.split('@')[0]
+                };
+                setUser(userData);
+            } else {
+                // User is signed out
+                setUser(null);
+            }
+            setLoading(false);
+        });
+        return unsubscribe;
+    }, []);
 
     // Value to be provided to consuming components
     const value = {
         user,
+        register,
         login,
-        logout
+        logout,
+        loading
     };
 
     // Rendering the AuthContext provider with the user state and auth functions

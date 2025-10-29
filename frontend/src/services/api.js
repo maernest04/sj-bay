@@ -1,33 +1,52 @@
 // API Service Functions for backend interaction
 
 // Replace with actual backend URL or use variable
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3001/api';
+const API_BASE_URL = 'http://localhost:3001/api';
 
 export const apiService = {
-    // Product endpoints
+    // Products
     getProducts: async () => {
-        // Fetch from backend for future development
-        return Promise.resolve([]);
+        // Fetching from backend
+        const response = await fetch(`${API_BASE_URL}/listings`);
+        return await response.json();
     },
 
     // Fetch a single product by ID
     getProduct: async (id) => {
-        return Promise.resolve(null);
+        const response = await fetch(`${API_BASE_URL}/listings/${id}`);
+        return await response.json();
     },
 
     // Create a new product
     createProduct: async (product) => {
-        return Promise.resolve({...product, id: Date.now()});
+        const response = await fetch(`${API_BASE_URL}/listings`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(product),
+        });
+        return await response.json();
     },
 
     // Update an existing product
     updateProduct: async (id, product) => {
-        return Promise.resolve({...product, id});
+        const response = await fetch(`${API_BASE_URL}/listings/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(product),
+        });
+        return await response.json();
     },
 
     // Delete a product by ID
     deleteProduct: async (id) => {
-        return Promise.resolve();
+        const response = await fetch(`${API_BASE_URL}/listings/$${id}`, {
+            method: 'DELETE',
+        });
+        return await response.json();
     },
 
     // User endpoints
