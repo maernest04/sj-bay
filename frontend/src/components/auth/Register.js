@@ -9,8 +9,14 @@ function Register({ onRegisterSuccess }) {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const { register } = useAuth();
+    const { register, emailVerificationSent } = useAuth();
     const navigate = useNavigate();
+
+    // If verification was sent, redirect to verification page
+    if (emailVerificationSent){
+        navigate('/verify-email');
+        return null;
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
