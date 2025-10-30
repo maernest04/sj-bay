@@ -115,6 +115,35 @@
     margin-top: 0.25rem;
 }
 
+.image-preview {
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.image-preview img {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+}
+
+.image-upload-btn {
+    background: #f8f9fa;
+    color: #333;
+    border: 2px dashed #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.image-upload-btn:hover {
+    background: #e9ecef;
+    border-color: #0055a0;
+}
+
 @media (max-width: 768px) {
     .product-form-container {
         padding: 1rem;

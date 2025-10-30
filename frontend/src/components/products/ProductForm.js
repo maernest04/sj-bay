@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../contexts/AppContext';
 import { useAuth } from '../../contexts/AuthContext';
+import { uploadImage } from '../../firebase/storage';
 import { categories } from '../../utils/constants';
 import '../../styles/components/ProductForm.css';
 
@@ -10,8 +11,11 @@ function ProductForm({ product, onSubmit, onCancel }) {
     const [price, setPrice] = useState('');
     const [category, setCategory] = useState(categories[1]);
     const [description, setDescription] = useState('');
-    const [image, setImage] = useState('');
+    const [imageFile, setImageFile] = useState(null);
+    const [imagePreview, setImagePreview] = useState('');
     const [errors, setErrors] = useState({});
+    const [uploading, setUploading] = useState(false);
+    const fileInputRef = useRef(null);
 
     const MAX_DESCRIPTION_LENGTH = 200;
 
@@ -21,9 +25,36 @@ function ProductForm({ product, onSubmit, onCancel }) {
             setPrice(product.price.toString());
             setCategory(product.category);
             setDescription(product.description);
-            setImage(product.image);
+            setImagePreview(product.image);
         }
     }, [product]);
+
+    // Handle file selection for image
+    const handleFileSelect = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            // Validate file
+            if(!file.type.startsWith('image/')) {
+                setErrors(prev => ({ ...prev, image: 'Please select an image file' }));
+                return;
+            }
+
+            // Validate file size (5MB limit)
+            if (file.size > 5 * 1024 * 1024) {
+                setErrors(prev => ({ ...prev, image: 'Image must be less than 5MB'}));
+                return;
+            }
+            setImageFile(file);
+            setErrors(prev => ({ ...prev, image: ''}));
+
+            // Create preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                setImagePreview(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
 
     const validateForm = () => {
         const newErrors = {};
@@ -46,23 +77,44 @@ function ProductForm({ product, onSubmit, onCancel }) {
         }
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setUploading(true);
 
-        if(!validateForm()) return;
-
-        const productData = {
-            title: title.trim(),
-            price: parseFloat(price),
-            category,
-            description: description.trim(),
-            image: image || 'https://via.placeholder.com/200x200.png?text=Product+Image',
-            seller: user.email,
-            sellerEmail: user.email,
-            contact: user.email
+        if(!validateForm()) {
+            setUploading(false);
+            return;
         };
 
-        onSubmit(productData);
+        try {
+            let imageUrl = imagePreview;    // Use exisiting image if no new file
+
+            // Upload new image if selected
+            if (imageFile) {
+                imageUrl = await uploadImage(imageFile, user.uid);
+            }
+
+            const productData = {
+                title: title.trim(),
+                price: parseFloat(price),
+                category,
+                description: description.trim(),
+                image: imageUrl,
+                seller: user.email,
+                sellerEmail: user.email,
+                contact: user.email
+            };
+            await onSubmit(productData);
+        } catch (error) {
+            console.error('Error submitting product:', error);
+            setErrors(prev => ({ ...prev, submit: 'Failed to create product. Please try again'}));
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    const triggerFileInput = () => {
+        fileInputRef.current?.click();
     };
 
     return (
@@ -127,26 +179,52 @@ function ProductForm({ product, onSubmit, onCancel }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="image">Image URL (optional)</label>
+                    <label>Product Image</label>
                     <input
-                        type="url"
-                        id="image"
-                        value={image}
-                        onChange={(e) => setImage(e.target.value)}
-                        placeholder="https://example.com/image.jpg"
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleFileSelect}
+                        accept="image/*"
+                        style={{display: 'none' }}
                     />
+
+                    {imagePreview && (
+                        <div className="image-preview">
+                            <img src={imagePreview} alt="Preview" />
+                        </div>
+                    )}
+
+                    <button
+                        type="button"
+                        onClick={triggerFileInput}
+                        className="image-upload-btn"
+                    >
+                        {imagePreview ? 'Change Image' : 'Select Image'}
+                    </button>
+
+                    {errors.image && <span className="error-text">{errors.image}</span>}
                 </div>
 
                 <div className="form-actions">
                     {onCancel && (
-                        <button type="button" onClick={onCancel} className="cancel-btn">
+                        <button
+                            type="button"
+                            onClick={onCancel}
+                            className="cancel-btn"
+                            disabled={uploading}
+                        >
                             Cancel
                         </button>
                     )}
-                    <button type="submit" className="submit-btn">
-                        {product ? 'Update Product' : 'Add Product'}
+                    <button
+                        type="submit"
+                        className="submit-btn"
+                        disabled={uploading}
+                    >
+                        {uploading ? 'Uploading...' : (product ? 'Update Product' : 'Add Product')}
                     </button>
                 </div>
+                {errors.submit && <span className="error-text">{errors.submit}</span>}
             </form>
         </div>
     );

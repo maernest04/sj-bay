@@ -11,19 +11,21 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Default route for testing
 app.get("/", (req, res) => {
   res.send("Backend is running");
 });
 
-// Import and use routes for listings
+// Import and use routes
 const listingsRoute = require("./routes/listings");
-app.use("/api/listings", listingsRoute);
-
-// Import and use routes for users
 const usersRoute = require("./routes/users");
+const uploadRoute = require("./routes/upload");
+
+app.use("/api/listings", listingsRoute);
 app.use("/api/users",usersRoute);
+app.use("/api/upload",uploadRoute);
 
 app.get("/api/test", (req, res) => {
   res.json({ message: "Backend connection successful" });

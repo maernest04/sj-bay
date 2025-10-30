@@ -1,7 +1,12 @@
 // Managing user authentication state
 
 import React, {createContext, useState, useContext, useEffect} from 'react';
-import { registerUser, loginUser, logoutUser, onAuthStateChangedListener } from '../firebase/auth';
+import { 
+    registerUser,
+    loginUser,
+    logoutUser,
+    onAuthStateChangedListener
+} from '../firebase/auth';
 
 const AuthContext = createContext();
 
