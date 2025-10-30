@@ -6,6 +6,7 @@ import Header from './components/common/Header';
 import Home from './pages/Home';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import EmailVerification from './components/auth/EmailVerification';
 import FavoritesPage from './pages/FavoritesPage';
 import AddProductPage from './pages/AddProductPage';
 import EditProductPage from './pages/EditProductPage';
@@ -25,6 +26,7 @@ function App() {
                 <Route exact path="/" element={<Home />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/verify-email" element={<EmailVerification />} />
                 <Route path="/favorites" element={<FavoritesPage />} />
                 <Route path="/add-product" element={<AddProductPage />} />
                 <Route path="/edit-product/:id" element={<EditProductPage />} />

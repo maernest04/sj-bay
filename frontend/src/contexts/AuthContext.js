@@ -5,8 +5,11 @@ import {
     registerUser,
     loginUser,
     logoutUser,
-    onAuthStateChangedListener
+    onAuthStateChangedListener,
+    sendVerificationEmail,
+    reloadUser
 } from '../firebase/auth';
+import { getAuth } from 'firebase/auth';
 
 const AuthContext = createContext();
 
@@ -19,11 +22,16 @@ export function useAuth(){
 export function AuthProvider({children}){
     const [user, setUser] = useState(null); // User state to hold authenticated user info
     const [loading, setLoading] = useState(true);
+    const [emailVerificationSent, setEmailVerificationSent] = useState(false);
 
     // Register new user
     const register = async (email, password) => {
         try {
             const firebaseUser = await registerUser(email, password);
+
+            // Send verification email immediately after registration
+            await sendVerificationEmail(firebaseUser);
+            setEmailVerificationSent(true);
 
             // Create user profile in Firestore
             await fetch('/api/users', {
@@ -35,6 +43,7 @@ export function AuthProvider({children}){
                     uid: firebaseUser.uid,
                     email: firebaseUser.email,
                     name: firebaseUser.email.split('@')[0],
+                    emailVerified: false,
                     createdAt: new Date().toISOString()
                 }),
             });
@@ -42,6 +51,48 @@ export function AuthProvider({children}){
             return firebaseUser;
         } catch (error) {
             console.error('Registration error:', error);
+            throw error;
+        }
+    };
+
+    // Resend verification email
+    const resendVerificationEmail = async () => {
+        try {
+            const auth = getAuth();
+            const user = auth.currentUser;
+
+            if(user) {
+                await sendVerificationEmail(user);
+                setEmailVerificationSent(true);
+                return true;
+            }
+            return false;
+        } catch (error) {
+            console.error('Error resending verification email:', error);
+            throw error;
+        }
+    };
+
+    // Check and reload user email verification status
+    const checkEmailVerification = async () => {
+        try {
+            const auth = getAuth();
+            const user = auth.currentUser;
+
+            if(user) {
+                await reloadUser(user);
+                const updatedUser = {
+                    uid: user.uid,
+                    email: user.email,
+                    name: user.displayName || user.email.split('@')[0],
+                    emailVerified: user.emailVerified
+                };
+                setUser(updatedUser);
+                return user.emailVerified;
+            }
+            return false;
+        } catch (error) {
+            console.error('Error checking email verification:', error);
             throw error;
         }
     };
@@ -76,12 +127,18 @@ export function AuthProvider({children}){
                 const userData = {
                     uid: firebaseUser.uid,
                     email: firebaseUser.email,
-                    name: firebaseUser.displayName || firebaseUser.email.split('@')[0]
+                    name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
+                    emailVerified: firebaseUser.emailVerified
                 };
                 setUser(userData);
+                // Reset verification sent flag if user verifies email
+                if(firebaseUser.emailVerified) {
+                    setEmailVerificationSent(false);
+                }
             } else {
                 // User is signed out
                 setUser(null);
+                setEmailVerificationSent(false);
             }
             setLoading(false);
         });
@@ -94,7 +151,10 @@ export function AuthProvider({children}){
         register,
         login,
         logout,
-        loading
+        loading,
+        emailVerificationSent,
+        resendVerificationEmail,
+        checkEmailVerification
     };
 
     // Rendering the AuthContext provider with the user state and auth functions
