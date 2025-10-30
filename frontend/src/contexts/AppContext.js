@@ -1,4 +1,4 @@
-// Managing application datat such as products, favorites, cart, and fileters
+// Managing application data such as products, favorites, cart, and fileters
 
 import React, {createContext, useState, useContext, useEffect} from 'react';
 import {initialProducts, categories} from '../utils/constants'; // Import initial products and categories

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import '../../styles/components/Auth.css';
@@ -9,14 +9,19 @@ function Register({ onRegisterSuccess }) {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const { register, emailVerificationSent } = useAuth();
+    const { register, pendingVerification, emailVerificationSent } = useAuth();
     const navigate = useNavigate();
 
-    // If verification was sent, redirect to verification page
-    if (emailVerificationSent){
-        navigate('/verify-email');
-        return null;
-    }
+    // Redirect when verification is needed
+    useEffect(() => {
+        console.log('Register component - pendingVerification:', pendingVerification);
+        console.log('Register component - emailVeirifcationSent:', emailVerificationSent);
+
+        if(pendingVerification || emailVerificationSent) {
+            console.log('Redirecting to verification page...');
+            navigate('/verify-email');
+        }
+    }, [pendingVerification, emailVerificationSent, navigate]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();

@@ -1,5 +1,5 @@
 import React from "react";
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useApp } from '../contexts/AppContext';
 import ProductForm from '../components/products/ProductForm';
@@ -12,6 +12,16 @@ function AddProductPage() {
     // If user is not logged in, then redirect to user login page
     if(!user) {
         return <Navigate to="/login" />;
+    }
+
+    if (user && !user.emailVerified) {
+        return (
+            <div>
+                <h2>Email Verification Required</h2>
+                <p>Please verify your SJSU email before listing products.</p>
+                <Link to="/verify-email">Verify Email</Link>
+            </div>
+        );
     }
 
     const handleSubmit = (productData) => {

@@ -1,14 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import '../../styles/components/EmailVerification.css';
 
 function EmailVerification() {
-    const { user, resendVerificationEmail, checkEmailVerifcation, emailVerificationSent } = useAuth();
+    const { user, resendVerificationEmail, checkEmailVerification, emailVerificationSent } = useAuth();
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
+
+    useEffect(() => {
+        // Auto check verification status when component mounts
+        const checkInitialStatus = async () => {
+            if (user && !user.emailverified) {
+                try {
+                    const isVerified = await checkEmailVerification();
+                    if (isVerified){
+                        navigate('/');
+                    }
+                } catch (error) {
+                    console.log('Auto-check failed, manual check required');
+                }
+            }
+        };
+        checkInitialStatus();
+    }, [user, checkEmailVerification, navigate]);
 
     const handleResendVerification = async () => {
         setLoading(true);
@@ -16,10 +33,15 @@ function EmailVerification() {
         setMessage('');
 
         try{
-            await resendVerificationEmail();
-            setMessage('Verification email sent! Please check your email inbox.');
+            const success = await resendVerificationEmail();
+            if (success) {
+                setMessage('Verification email sent. Please check your inbox (including spam folder).');
+            } else {
+                setError('No user is currently signed in.');
+            }
         } catch (err) {
-            setError('Failed to send verification email. Please try again.');
+            console.error('Resend error:', err);
+            setError(err.message || 'Failed to send verification email. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -28,23 +50,41 @@ function EmailVerification() {
     const handleCheckVerification = async () => {
         setLoading(true);
         setError('');
+        setMessage('');
 
         try {
-            const isVerified = await checkEmailVerifcation();
+            console.log('Checking verification status...');
+            const isVerified = await checkEmailVerification();
+
             if (isVerified) {
                 setMessage('Email verified successfully! Redirection...');
+                // Wait a moment to show success message, then redirect
                 setTimeout(() => {
                     navigate('/');
                 }, 2000);
             } else {
-                setMessage('Email not verified yet. Please check your inbox and click verification link.');
+                setMessage('Email not verified yet. Please check your inbox and click verification link. If you just clicked the link, try logging out and back in.');
+
+                // Suggest manual refresh as fallback
+                setTimeout(() => {
+                    setMessage(prev => prev + ' You can also try refreshing the page.');
+                }, 3000);
             }
         } catch (err) {
-            setError('Error checking verification status.');
+            console.error('Check verification error:', err);
+            setError('Error checking verification status. Please try refreshing the page or logging out and back in.');
         } finally {
             setLoading(false);
         }
     };
+
+    const handleManualRefresh = () => {
+        window.location.reload();
+    };
+
+    const handleLogoutAndLogin = () => {
+        navigate('/login');
+    }
 
     if (!user) {
         navigate('/login');
@@ -67,15 +107,22 @@ function EmailVerification() {
                     <p>
                         Please check your inbox and click the verification link to confirm this is your SJSU email address.
                     </p>
+                    <p style={{ fontSize: '0.9rem', color: '#666'}}>
+                        <strong>Note:</strong> After clicking the verification link, you may need to refesh this page or log out and back in.
+                    </p>
                 </div>
                 
-                {message && <div className="message success">{message}</div>}
+                {message && (
+                    <div className={`message ${message.includes('successfully') ? 'success' : 'info'}`}>
+                        {message}
+                    </div>
+                )}
                 {error && <div className="message error">{error}</div>}
 
                 <div className="verification-actions">
                     <button
                         onClick={handleResendVerification}
-                        disabled={loading || emailVerificationSent}
+                        disabled={loading}
                         className="resend-btn"
                     >
                         {loading ? 'Sending...' : 'Resend Verification Email'}
@@ -88,6 +135,22 @@ function EmailVerification() {
                     >
                         {loading ? 'Checking...' : 'I have verified my email'}
                     </button>
+
+                    <div className="secondary-actions">
+                        <button
+                            onClick={handleManualRefresh}
+                            className="refresh-btn"
+                        >
+                            Refresh Page
+                        </button>
+
+                        <button
+                            onClick={handleLogoutAndLogin}
+                            className="logout-btn"
+                        >
+                            Logout & Login Again
+                        </button>
+                    </div>
 
                     <button
                         onClick={() => navigate('/')}
@@ -103,6 +166,8 @@ function EmailVerification() {
                         <li>Check your spam or junk folder</li>
                         <li>Make sure you used your <strong>@sjsu.edu</strong> email</li>
                         <li>Wait a few minutes and try again</li>
+                        <li>After clicking the verification link, regresh this page</li>
+                        <li>Try logging out and back in if verification doesn't update</li>
                     </ul>
                 </div>
             </div>
