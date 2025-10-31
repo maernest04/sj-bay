@@ -18,14 +18,19 @@ app.get("/", (req, res) => {
   res.send("Backend is running");
 });
 
-// Import and use routes
+// Import routes
 const listingsRoute = require("./routes/listings");
 const usersRoute = require("./routes/users");
 const uploadRoute = require("./routes/upload");
-
+const favoritesRoute = require("./routes/favorites");
+const cartRoute = require("./routes/cart");
+// Use routes
 app.use("/api/listings", listingsRoute);
 app.use("/api/users",usersRoute);
 app.use("/api/upload",uploadRoute);
+app.use("/api/favorites", favoritesRoute);
+app.use("/api/cart", cartRoute);
+
 
 app.get("/api/test", (req, res) => {
   res.json({ message: "Backend connection successful" });

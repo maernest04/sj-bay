@@ -1,10 +1,9 @@
 // API Service Functions for backend interaction
 
-// Replace with actual backend URL or use variable
-const API_BASE_URL = 'http://localhost:3001/api';
+const API_BASE_URL = 'http://localhost:5000/api';
 
-export const apiService = {
-    // Products
+// Products API module for Firebase
+export const productsAPI = {
     getProducts: async () => {
         // Fetching from backend
         const response = await fetch(`${API_BASE_URL}/listings`);
@@ -43,41 +42,68 @@ export const apiService = {
 
     // Delete a product by ID
     deleteProduct: async (id) => {
-        const response = await fetch(`${API_BASE_URL}/listings/$${id}`, {
+        const response = await fetch(`${API_BASE_URL}/listings/${id}`, {
+            method: 'DELETE',
+        });
+        return await response.json();
+    }
+};
+
+// Favorites API module for Firebase
+export const favoritesAPI = {
+    getFavorites: async (userId) => {
+        const response = await fetch(`${API_BASE_URL}/favorites/${userId}`);
+        return await response.json();
+    },
+
+    addFavorite: async (userId, productId) => {
+        const response = await fetch(`${API_BASE_URL}/favorites`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ userId, productId }),
+        });
+        return await response.json();
+    },
+
+    removeFavorite: async (userId, productId) => {
+        const response = await fetch(`${API_BASE_URL}/favorites/${userId}/${productId}`, {
+            method: 'DELETE',
+        });
+        return await response.json();
+    }
+};
+
+// Cart API module for Firebase
+export const cartAPI = {
+    getCart: async (userId) => {
+        const response = await fetch(`${API_BASE_URL}/cart/${userId}`);
+        return await response.json();
+    },
+
+    addToCart: async (userId, product) => {
+        const response = await fetch(`${API_BASE_URL}/cart`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ userId, product }),
+        });
+        return await response.json();
+    },
+
+    removeFromCart: async (cartItemId) => {
+        const response = await fetch(`${API_BASE_URL}/cart/${cartItemId}`, {
             method: 'DELETE',
         });
         return await response.json();
     },
 
-    // User endpoints
-    // Simulate user login
-    login: async (credentials) => {
-        return Promise.resolve({user: {email: credentials.email, name: credentials.email.split('@')[0]}});
-    },
-
-    // Simulate user registration
-    register: async (userData) => {
-        return Promise.resolve({user: {email: userData.email, name: userData.email.split('@')[0]}});
-    },
-
-    // Cart endpoints
-    // Fetch current cart items
-    getCart: async () => {
-        return Promise.resolve([]);
-    },
-
-    // Add item to cart
-    addToCart: async (product) => {
-        return Promise.resolve();
-    },
-
-    // Remove item from cart by product ID
-    removeFromCart: async (productId) => {
-        return Promise.resolve();
-    },
-
-    // Simulate checkout process
-    checkout: async () => {
-        return Promise.resolve();
+    checkout: async (userId) => {
+        const response = await fetch(`${API_BASE_URL}/cart/user/${userId}`, {
+            method: 'DELETE',
+        });
+        return await response.json();
     }
 };

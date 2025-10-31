@@ -17,16 +17,17 @@ function Cart() {
             ) : (
                 <>
                     <div className="cart-items">
-                        {cart.map((item, index) => (
-                            <div key={index} className="cart-item">
+                        {cart.map((item) => (
+                            <div key={item.cartItemId} className="cart-item">
                                 <img src={item.image} alt={item.title} />
                                 <div className="cart-item-info">
                                     <h3>{item.title}</h3>
                                     <p className="price">${item.price}</p>
                                     <p className="category">{item.category}</p>
+                                    <p className="seller">Sold by: {item.seller}</p>
                                 </div>
                                 <button
-                                    onClick={() => removeFromCart(item.id)}
+                                    onClick={() => removeFromCart(item.cartItemId)}
                                     className="remove-from-cart-btn"
                                     aria-label="Remove from cart"
                                 >
@@ -37,7 +38,7 @@ function Cart() {
                     </div>
                     <div className="cart-total">
                         <h3>Total: ${total.toFixed(2)}</h3>
-                        <button onClick={checkout} className="checout=btn">Checkout</button>
+                        <button onClick={checkout} className="checkout=btn">Checkout</button>
                     </div>
                 </>
             )}

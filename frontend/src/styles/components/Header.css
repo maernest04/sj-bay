@@ -15,8 +15,8 @@
 
 /* Logo styles */
 .logo-link {
-    color: white;
-    /* color: yellow; */
+    /* color: white; */
+    color: rgb(255, 220, 0);
     text-decoration: none;
 }
 
