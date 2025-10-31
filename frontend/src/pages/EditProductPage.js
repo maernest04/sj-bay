@@ -9,14 +9,13 @@ function EditProductPage() {
     const { products, editProduct } = useApp();
     const navigate = useNavigate();
     const { id } = useParams();
-    const productId = parseInt(id);
 
     // If user is not logged in, then redirect to user login page
     if(!user) {
         return <Navigate to="/login" />;
     }
 
-    const product = products.find(p => p.id === productId);
+    const product = products.find(p => p.id === id);
 
     if(!product) {
         return <div>Product not found</div>;
@@ -27,7 +26,7 @@ function EditProductPage() {
     }
 
     const handleSubmit = (updatedProduct) => {
-        editProduct(productId, updatedProduct);
+        editProduct(id, updatedProduct);
         navigate('/');
     };
 
