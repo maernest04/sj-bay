@@ -8,11 +8,15 @@ function ProductCard({ product }) {
     const { user } = useAuth();
     const { toggleFavorite, favorites, addToCart, removeProduct } = useApp();
 
+    // Is favorite status
     const isFavorite = favorites.includes(product.id);
+    // Is owner status
     const isOwner = user && (
         user.email === product.seller ||
         user.email === product.sellerEmail
     );
+    // Is sold status
+    const isSold = product.status === 'sold';
 
     const handleDelete = () => {
         if(window.confirm('Are you sure you want to delete this listing?')){
@@ -21,13 +25,15 @@ function ProductCard({ product }) {
     };
 
     return (
-        <div className="product-card">
+        <div className={`product-card ${isSold ? 'sold' : ''}`}>
             <div className="product-image">
                 <img src={product.image} alt={product.title} />
+                {isSold && <div className="sold-banner">SOLD</div>}
                 <button
                     className={`favorite-btn ${isFavorite ? 'favorited' : ''}`}
                     onClick={() => toggleFavorite(product.id)}
                     aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                    disabled={isSold}
                 >
                     ♥
                 </button>
@@ -41,7 +47,7 @@ function ProductCard({ product }) {
                 <p className="posted-date">Posted: {product.postedDate}</p>
 
                 <div className="product-actions">
-                    {!isOwner && user && (
+                    {!isOwner && user && !isSold && (
                         <button
                             className="add-to-cart-btn"
                             onClick={() => addToCart(product)}
@@ -51,9 +57,11 @@ function ProductCard({ product }) {
                     )}
                     {isOwner && (
                         <div className="owner-action">
-                            <Link to={`/edit-product/${product.id}`}>
-                                <button className="edit-btn">Edit</button>
-                            </Link>
+                            {!isSold && (
+                                <Link to={`/edit-product/${product.id}`}>
+                                    <button className="edit-btn">Edit</button>
+                                </Link>
+                            )}
                             <button
                                 className="delete-btn"
                                 onClick={handleDelete}

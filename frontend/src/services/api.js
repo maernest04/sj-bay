@@ -46,6 +46,18 @@ export const productsAPI = {
             method: 'DELETE',
         });
         return await response.json();
+    },
+
+    // Update product status (when purchasing a product, it should change status so it cannot be bought)
+    updateProductStatus: async (id, status) => {
+        const response = await fetch(`${API_BASE_URL}/listings/${id}/status`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ status }),
+        });
+        return await response.json();
     }
 };
 

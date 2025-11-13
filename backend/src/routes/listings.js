@@ -62,8 +62,8 @@ router.post("/", async (req, res) => {
       contact: contact || "",
       seller,
       sellerEmail: sellerEmail || "",
-      postedDate: new Date().toISOString().split('T')[0],
       status: "active",
+      postedDate: new Date().toISOString().split('T')[0],
       createdAt: new Date().toISOString(),
     };
 
@@ -114,6 +114,21 @@ router.delete("/:id", async (req, res) => {
   } catch (error) {
     console.error("Error deleting listing:", error);
     res.status(500).json({ message: "Error deleting listing", error });
+  }
+});
+
+// ===============================
+// Endpoint to update product status
+// ===============================
+router.patch("/:id/status", async (req, res) => {
+  try {
+    const { status } = req.body;
+    const docRef = db.collection("listings").doc(req.params.id);
+    await docRef.update({status});
+    res.json({success: true, message: "Product status updated" });
+  } catch (error) {
+    console.error("Error updating product status:", error);
+    res.status(500).json({message: "Error updating product status", error});
   }
 });
 

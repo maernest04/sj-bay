@@ -4,6 +4,7 @@ import React, {createContext, useState, useContext, useEffect, use} from 'react'
 import { useAuth } from './AuthContext';
 import { productsAPI, favoritesAPI, cartAPI } from '../services/api';
 import { categories } from '../utils/constants';
+import { sendBuyerConfirmation, sendSellerNotification } from '../services/emailService';
 
 const AppContext = createContext();
 
@@ -71,6 +72,9 @@ export function AppProvider({children}){
     // Update filtered products when search term or category changes
     useEffect(() => {
         let result = products;
+
+        // Filter out sold products
+        result = result.filter(product => product.status !== 'sold');
 
         if (searchTerm) {
             result = result.filter(product =>
@@ -178,17 +182,87 @@ export function AppProvider({children}){
         }
     };
 
-    // Checkout with Firebase
+    // OLD VERSION Checkout with Firebase
+    // const checkout = async () => {
+    //     if (!user) return;
+
+    //     try {
+    //         await cartAPI.checkout(user.uid);
+    //         setCart([]);
+    //         alert('Checkout successful! Thank you for your purchase.');
+    //     } catch (error) {
+    //         console.error('Error during checkout:', error);
+    //         alert('Error during checkout');
+    //     }
+    // };
+
     const checkout = async () => {
-        if (!user) return;
+        if(!user){
+            alert('Please login to checkout');
+            return;
+        }
+
+        if(cart.length === 0) {
+            alert('Your cart is empty');
+            return;
+        }
 
         try {
+            console.log('Starting checkout process...');
+            // Grouping items by seller
+            const itemsBySeller = {};
+            cart.forEach(item => {
+                if(!itemsBySeller[item.sellerEmail]){
+                    itemsBySeller[item.sellerEmail] = [];
+                }
+                itemsBySeller[item.sellerEmail].push(item);
+            });
+            console.log('Items grouped by seller:', itemsBySeller);
+            // Marking products as sold and send emails
+            const emailPromises = [];
+            const statusUpdatePromises = [];
+
+            // Process each seller's items
+            Object.entries(itemsBySeller).forEach(([sellerEmail, sellerItems]) => {
+                // Send email to seller
+                emailPromises.push(
+                    sendSellerNotification(sellerEmail, sellerItems, user.email)
+                );
+                // Update status for each product
+                sellerItems.forEach(item => {
+                    statusUpdatePromises.push(
+                        productsAPI.updateProductStatus(item.id, 'sold')
+                    );
+                });
+            });
+
+            // Send confirmation to buyer
+            const purchaseData = {
+                buyerName: user.name || user.email.split('@')[0],
+                buyerEmail: user.email,
+                total: cart.reduce((sum, item) => sum + item.price, 0),
+                date: new Date().toLocaleDateString(),
+                items: cart
+            };
+            emailPromises.push(
+                sendBuyerConfirmation(user.email, purchaseData)
+            );
+
+            // Wait for all emails and status updates
+            await Promise.all([...emailPromises, ...statusUpdatePromises]);
+
+            // Clearing cart after successful checkout
             await cartAPI.checkout(user.uid);
             setCart([]);
-            alert('Checkout successful! Thank you for your purchase.');
+
+            // Update local products state to remove sold items
+            const soldProductIds = cart.map(item => item.id);
+            setProducts(prev => prev.filter(product => !soldProductIds.includes(product.id)));
+
+            alert('Checkout successful! Confirmation emails have been sent to you and the sellers.');
         } catch (error) {
             console.error('Error during checkout:', error);
-            alert('Error during checkout');
+            alert('Checkout failed. Please try again.');
         }
     };
 

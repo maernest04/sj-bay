@@ -42,7 +42,7 @@ function Login({ onLoginSuccess }) {
             } else if (err.code === 'auth/invalid-email') {
                 setError('Invalid email address');
             } else {
-                setError('Failed to login. Please try again.');
+                setError('Email or password incorrect. Please try again.');
             }
         } finally {
             setIsLoading(false);
