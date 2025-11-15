@@ -38,3 +38,5 @@ Thumbs.db
 # Build outputs
 dist/
 build/
+
+frontend\src\firebase\databaseAPI.json
