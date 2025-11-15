@@ -56,6 +56,16 @@ function ProductForm({ product, onSubmit, onCancel }) {
         }
     };
 
+    // Handling Remove Image
+    const handleRemoveImage = () => {
+        setImageFile(null);
+        setImagePreview('');
+        // Reset File Input
+        if(fileInputRef.current){
+            fileInputRef.current.value = '';
+        }
+    }
+
     const validateForm = () => {
         const newErrors = {};
 
@@ -189,8 +199,16 @@ function ProductForm({ product, onSubmit, onCancel }) {
                     />
 
                     {imagePreview && (
-                        <div className="image-preview">
-                            <img src={imagePreview} alt="Preview" />
+                        <div className="image-preview-container">
+                            <img src={imagePreview} alt="Preview" className="image-preview" />
+                            <button
+                                type="button"
+                                className="remove-image-btn"
+                                onClick={handleRemoveImage}
+                                aria-label="Remove image"
+                            >
+                                ×
+                            </button>
                         </div>
                     )}
 
