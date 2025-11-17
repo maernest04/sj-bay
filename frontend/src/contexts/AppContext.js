@@ -24,6 +24,7 @@ export function AppProvider({children}){
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All'); // Default to 'All' categories
     const [loading, setLoading] = useState(true);
+    const [sortOrder, setSortOrder] = useState("asc"); // Sorting order state
 
     // Load products from Firebase
     useEffect(() => {
@@ -87,8 +88,15 @@ export function AppProvider({children}){
             result = result.filter(product => product.category === selectedCategory);
         }
 
-        setFilteredProducts(result);
-    }, [searchTerm, selectedCategory, products]);
+        // Sort products based on price
+        result = [...result].sort((a, b) => {
+            const priceA = parseFloat(a.price);
+            const priceB = parseFloat(b.price);
+            return sortOrder === "asc" ? priceA - priceB : priceB - priceA;
+        });
+        
+        setFilteredProducts(result);   
+    }, [searchTerm, selectedCategory, products, sortOrder]);
 
     // Toggle favorite with Firebase
     const toggleFavorite = async (productId) => {
@@ -277,6 +285,8 @@ export function AppProvider({children}){
         categories,
         cart,
         loading,
+        sortOrder, // Expose sortOrder
+        setSortOrder, // Expose setSortOrder
         toggleFavorite,
         addProduct,
         editProduct,

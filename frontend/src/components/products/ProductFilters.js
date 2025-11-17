@@ -3,7 +3,11 @@ import { useApp } from '../../contexts/AppContext';
 import '../../styles/components/ProductFilters.css';
 
 function ProductFilters() {
-    const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, categories } = useApp();
+    const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, categories, sortOrder, setSortOrder } = useApp();
+    
+    const toggleSort = () => {
+        setSortOrder(sortOrder === "asc" ? "desc" : "asc");
+    }
 
     return (
         <div className="product-filters">
@@ -15,7 +19,12 @@ function ProductFilters() {
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="search-input"
                 />
+            
+            {/* Sort button for ascending and descending price */}
             </div>
+            <button className ="sort-btn" onClick={toggleSort}>
+                {sortOrder === "asc" ? "Price: Low -> High" : "Price: High -> Low"}
+            </button>            
 
             <div className="category-filter">
                 <select
@@ -32,6 +41,7 @@ function ProductFilters() {
                 onClick={() => {
                     setSearchTerm('');
                     setSelectedCategory('All');
+                    setSortOrder('asc');
                 }}
                 className="clear-filters-btn"
             >
