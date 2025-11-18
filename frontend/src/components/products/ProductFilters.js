@@ -3,11 +3,7 @@ import { useApp } from '../../contexts/AppContext';
 import '../../styles/components/ProductFilters.css';
 
 function ProductFilters() {
-    const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, categories, sortOrder, setSortOrder } = useApp();
-    
-    const toggleSort = () => {
-        setSortOrder(sortOrder === "asc" ? "desc" : "asc");
-    }
+    const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, categories, sortOption, setSortOption } = useApp();
 
     return (
         <div className="product-filters">
@@ -21,27 +17,41 @@ function ProductFilters() {
                 />
             
             {/* Sort button for ascending and descending price */}
-            </div>
-            <button className ="sort-btn" onClick={toggleSort}>
-                {sortOrder === "asc" ? "Price: Low -> High" : "Price: High -> Low"}
-            </button>            
+            </div>          
 
+            {/* Sort filter dropdown */}
+            <div className="sort-filter">
+                <select
+                    value={sortOption}
+                    onChange={(e) => setSortOption(e.target.value)}
+                >
+                    <option value="date-desc">Newest Listings</option>
+                    <option value="date-asc">Oldest Listings</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+
+            {/* Category filter dropdown */}
             <div className="category-filter">
                 <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
                 >
-                    {categories.map(category => (
-                        <option key={category} value={category}>{category}</option>
+                    {categories.map((category) => (
+                        <option key={category} value={category}>
+                            {category}
+                        </option>
                     ))}
                 </select>
             </div>
 
+            {/* Clear filters button */}
             <button
                 onClick={() => {
                     setSearchTerm('');
                     setSelectedCategory('All');
-                    setSortOrder('asc');
+                    setSortOption('date-desc');
                 }}
                 className="clear-filters-btn"
             >

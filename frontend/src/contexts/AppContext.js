@@ -24,7 +24,7 @@ export function AppProvider({children}){
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All'); // Default to 'All' categories
     const [loading, setLoading] = useState(true);
-    const [sortOrder, setSortOrder] = useState("asc"); // Sorting order state
+    const [sortOption, setSortOption] = useState("date-desc"); // date-desc = newest listings first (default)
 
     // Load products from Firebase
     useEffect(() => {
@@ -88,15 +88,33 @@ export function AppProvider({children}){
             result = result.filter(product => product.category === selectedCategory);
         }
 
-        // Sort products based on price
+        // Sort products based on selected sort option
         result = [...result].sort((a, b) => {
-            const priceA = parseFloat(a.price);
-            const priceB = parseFloat(b.price);
-            return sortOrder === "asc" ? priceA - priceB : priceB - priceA;
+            const getTime = (p) => {
+                if (!p.createdAt) return 0;
+                if (typeof p.createdAt === "number") return p.createdAt;
+                if (p.createdAt.toMillis) return p.createdAt.toMillis();
+                return new Date(p.createdAt).getTime();
+            }
+
+            const priceA = parseFloat(a.price) || 0;
+            const priceB = parseFloat(b.price) || 0;
+
+            switch (sortOption) {
+                case "price-asc":
+                    return priceA - priceB;
+                case "price-desc":
+                    return priceB - priceA;
+                case "date-asc":
+                    return getTime(a) - getTime(b);
+                case "date-desc":
+                default:
+                    return getTime(b) - getTime(a);
+            }
         });
-        
+
         setFilteredProducts(result);   
-    }, [searchTerm, selectedCategory, products, sortOrder]);
+    }, [searchTerm, selectedCategory, products, sortOption]);
 
     // Toggle favorite with Firebase
     const toggleFavorite = async (productId) => {
@@ -285,8 +303,8 @@ export function AppProvider({children}){
         categories,
         cart,
         loading,
-        sortOrder, // Expose sortOrder
-        setSortOrder, // Expose setSortOrder
+        sortOption,
+        setSortOption,
         toggleFavorite,
         addProduct,
         editProduct,
