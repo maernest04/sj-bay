@@ -15,8 +15,6 @@ function ProductFilters() {
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="search-input"
                 />
-            
-            {/* Sort button for ascending and descending price */}
             </div>          
 
             {/* Sort filter dropdown */}
