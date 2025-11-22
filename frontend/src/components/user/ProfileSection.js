@@ -31,7 +31,7 @@ function ProfileSection() {
                         {user.emailVerified ? 'Yes' : 'No'}
                     </span>
                 </div>
-                <div className="bio-section">
+                {/* <div className="bio-section">
                     <label>Bio:</label>
                     {isEditing ? (
                         <div className="bio-edit">
@@ -58,7 +58,7 @@ function ProfileSection() {
                             </button>
                         </div>
                     )}
-                </div>
+                </div> */}
             </div>
         </div>
     );
