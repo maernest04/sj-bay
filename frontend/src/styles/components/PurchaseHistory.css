@@ -1,0 +1,108 @@
+.purchase-history {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.purchase-history h2 {
+    color: #0055a0;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+}
+
+.no-purchases {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+}
+
+.purchases-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.purchase-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.purchase-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #333;
+}
+
+.purchase-info p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status.completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.purchase-image {
+    flex-shrink: 0;
+    margin-right: 1rem;
+}
+
+.purchase-image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.purchase-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background: #f8f9fa;
+    transition: transform 0.2s;
+}
+
+.purchase-info {
+    flex-grow: 1;
+}
+
+.purchase-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #333;
+}
+
+.purchase-info p {
+    margin: 0.2rem 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #999;
+    font-style: italic;
+    margin-top: 0.5rem;
+}

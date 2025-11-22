@@ -228,7 +228,7 @@ function ProductForm({ product, onSubmit, onCancel }) {
                         <button
                             type="button"
                             onClick={onCancel}
-                            className="cancel-btn"
+                            className="product-form-cancel-btn"
                             disabled={uploading}
                         >
                             Cancel
@@ -236,7 +236,7 @@ function ProductForm({ product, onSubmit, onCancel }) {
                     )}
                     <button
                         type="submit"
-                        className="submit-btn"
+                        className="product-form-submit-btn"
                         disabled={uploading}
                     >
                         {uploading ? 'Uploading...' : (product ? 'Update Product' : 'Add Product')}

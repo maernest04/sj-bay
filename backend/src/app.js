@@ -24,12 +24,14 @@ const usersRoute = require("./routes/users");
 const uploadRoute = require("./routes/upload");
 const favoritesRoute = require("./routes/favorites");
 const cartRoute = require("./routes/cart");
+const purchaseRoutes = require('./routes/purchases');
 // Use routes
 app.use("/api/listings", listingsRoute);
 app.use("/api/users",usersRoute);
 app.use("/api/upload",uploadRoute);
 app.use("/api/favorites", favoritesRoute);
 app.use("/api/cart", cartRoute);
+app.use("/api/purchases", purchaseRoutes);
 
 
 app.get("/api/test", (req, res) => {
@@ -45,8 +47,8 @@ app.get("/api/test-firebase", async (req, res) => {
   try {
     const testRef = db.collection("test").doc("hello");
     await testRef.set({ message: "Firebase connected successfully!" });
-    res.json({ message: "✅ Firebase connection successful" });
+    res.json({ message: "Firebase connection successful" });
   } catch (error) {
-    res.status(500).json({ message: "❌ Firebase connection failed", error });
+    res.status(500).json({ message: "Firebase connection failed", error });
   }
 });

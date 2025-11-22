@@ -58,6 +58,19 @@ export const productsAPI = {
             body: JSON.stringify({ status }),
         });
         return await response.json();
+    },
+
+    // Purchase functions
+    createPurchase: async (purchaseData) => {
+        return purchaseAPI.createPurchase(purchaseData);
+    },
+    
+    getPurchaseHistory: async (userId) => {
+        return purchaseAPI.getPurchaseHistory(userId);
+    },
+    
+    getPurchaseHistoryByEmail: async (userEmail) => {
+        return purchaseAPI.getPurchaseHistoryByEmail(userEmail);
     }
 };
 
@@ -117,5 +130,59 @@ export const cartAPI = {
             method: 'DELETE',
         });
         return await response.json();
+    }
+};
+
+// Purchase-related API functions
+export const purchaseAPI = {
+    // Create a purchase record
+    createPurchase: async (purchaseData) => {
+        try{
+            const response = await fetch(`${API_BASE_URL}/purchases`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(purchaseData),
+            });
+            console.log('Purchase creation response status:', response.status);
+
+            if (!response.ok) {
+                throw new Error('Failed to create purchase record');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Error creating purchase:', error);
+            throw error;
+        }
+    },
+    
+    // Get user's purchase history by userId
+    getPurchaseHistory: async (userId) => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/purchases/user/${userId}`);
+            if(!response.ok) {
+                throw new Error('Failed to fetch purchase history');
+            }
+            return await response.json();
+        } catch (error) {
+            console.error('Error fetching purchase history:', error);
+            throw error;
+        }
+    },
+
+    // Get user's purchase history by email (alernative option)
+    getPurchaseHistoryByEmail: async (userEmail) => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/purchases/email/${userEmail}`);
+            if(!response.ok){
+                throw new Error('Failed to fetch purchase history');
+            }
+            return await response.json();
+        } catch (error) {
+            console.error('Error fetching purchase history:', error);
+            throw error;
+        }
     }
 };

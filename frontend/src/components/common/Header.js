@@ -31,6 +31,7 @@ function Header() {
                         <Link to="/favorites">Favorites ({favorites.length})</Link>
                         <Link to="/cart">Cart ({cart.length})</Link>
                         <Link to="/add-product">Add Product</Link>
+                        <Link to="/profile">Profile</Link>
                         <button onClick={handleLogout} className="logout-button">Logout</button>
                     </div>
                 ) : (

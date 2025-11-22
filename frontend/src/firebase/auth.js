@@ -4,7 +4,10 @@ import {
     signOut,
     onAuthStateChanged as firebaseOnAuthStateChanged,
     sendEmailVerification,
-    reload
+    reload,
+    updatePassword,
+    reauthenticateWithCredential,
+    EmailAuthProvider
 } from 'firebase/auth';
 import { auth } from './config';
 
@@ -61,4 +64,26 @@ export const reloadUser = async (user) => {
 // Listen for auth state changes
 export const onAuthStateChangedListener = (callback) => {
     return firebaseOnAuthStateChanged(auth, callback);
+};
+
+// Update user password
+export const updateUserPassword = async (currentPassword, newPassword) => {
+    try {
+        const user = auth.currentUser;
+
+        if (!user) {
+            throw new Error('No user is currently signed in');
+        }
+
+        // Re-authenticate user first
+        const credential = EmailAuthProvider.credential(user.email, currentPassword);
+        await reauthenticateWithCredential(user, credential);
+
+        // Update password
+        await updatePassword(user, newPassword);
+        return true;
+    } catch (error) {
+        console.error('Error updating password:', error);
+        throw error;
+    }
 };

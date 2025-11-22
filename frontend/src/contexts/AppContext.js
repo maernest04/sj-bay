@@ -244,9 +244,10 @@ export function AppProvider({children}){
                 itemsBySeller[item.sellerEmail].push(item);
             });
             console.log('Items grouped by seller:', itemsBySeller);
-            // Marking products as sold and send emails
+            // Create purchase records and send emails
             const emailPromises = [];
             const statusUpdatePromises = [];
+            const purchasePromises = [];        // Array for purchase creation
 
             // Process each seller's items
             Object.entries(itemsBySeller).forEach(([sellerEmail, sellerItems]) => {
@@ -258,6 +259,26 @@ export function AppProvider({children}){
                 sellerItems.forEach(item => {
                     statusUpdatePromises.push(
                         productsAPI.updateProductStatus(item.id, 'sold')
+                    );
+
+                    // Create purchase record for each item
+                    const purchaseData = {
+                        buyerId: user.uid,
+                        buyerEmail: user.email,
+                        buyerName: user.name || user.email.split('@')[0],
+                        sellerEmail: sellerEmail,
+                        sellerName: item.seller,
+                        productId: item.id,
+                        productTitle: item.title,
+                        productPrice: item.price,
+                        productCategory: item.category,
+                        productImage: item.image,
+                        purchaseDate: new Date().toISOString(),
+                        status: 'completed',
+                        quantity: 1
+                    };
+                    purchasePromises.push(
+                        productsAPI.createPurchase(purchaseData)
                     );
                 });
             });
@@ -275,7 +296,11 @@ export function AppProvider({children}){
             );
 
             // Wait for all emails and status updates
-            await Promise.all([...emailPromises, ...statusUpdatePromises]);
+            await Promise.all([
+                ...emailPromises,
+                ...statusUpdatePromises,
+                ...purchasePromises
+            ]);
 
             // Clearing cart after successful checkout
             await cartAPI.checkout(user.uid);

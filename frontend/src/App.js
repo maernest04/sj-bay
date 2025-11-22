@@ -11,6 +11,7 @@ import FavoritesPage from './pages/FavoritesPage';
 import AddProductPage from './pages/AddProductPage';
 import EditProductPage from './pages/EditProductPage';
 import CartPage from './pages/CartPage';
+import ProfilePage from './pages/ProfilePage';
 import './App.css';
 import Login from './components/auth/Login';
 
@@ -26,6 +27,7 @@ function App() {
                 <Route exact path="/" element={<Home />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/verify-email" element={<EmailVerification />} />
                 <Route path="/favorites" element={<FavoritesPage />} />
                 <Route path="/add-product" element={<AddProductPage />} />
