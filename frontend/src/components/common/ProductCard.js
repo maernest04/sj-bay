@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useApp } from '../../contexts/AppContext';
@@ -24,6 +24,20 @@ function ProductCard({ product }) {
         }
     };
 
+    const [isExpanded, setIsExpanded] = useState(false);
+
+    const MAX_PREVIEW_LENGTH = 50;
+    const fullDescription = product.description || '';
+    const isLongDescription = fullDescription.length > MAX_PREVIEW_LENGTH;
+    
+    const previewDescription = isLongDescription
+        ? fullDescription.slice(0, MAX_PREVIEW_LENGTH) + '...'
+        : fullDescription;
+
+    const toggleDescription = () => {
+        setIsExpanded((prev) => !prev);
+    };
+
     return (
         <div className={`product-card ${isSold ? 'sold' : ''}`}>
             <div className="product-image">
@@ -40,9 +54,18 @@ function ProductCard({ product }) {
             </div>
             <div className="product-info">
                 <h3>{product.title}</h3>
-                <p className="price">${product.price}</p>
+                <p className="price">${Number(product.price).toFixed(2)}</p>
                 <p className="category">{product.category}</p>
-                <p className="description">{product.description}</p>
+                <p className="description">{isExpanded ? fullDescription : previewDescription}</p>
+                {isLongDescription && (
+                    <button
+                        type="button"
+                        className="read-more-btn"
+                        onClick={toggleDescription}
+                        >
+                            {isExpanded ? 'Show Less' : 'Read More'}
+                        </button>
+                )}
                 <p className="seller">Sold by: {product.seller}</p>
                 <p className="posted-date">Posted: {product.postedDate}</p>
 

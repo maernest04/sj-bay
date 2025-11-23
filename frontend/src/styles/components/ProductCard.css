@@ -180,3 +180,18 @@
     background: rgba(0,0,0,0.1);
     pointer-events: none;
 }
+
+.read-more-btn {
+  background: none;
+  border: none;
+  color: #0055a0;
+  padding: 0;
+  margin-top: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.read-more-btn:hover {
+  color: #003f78;
+}
