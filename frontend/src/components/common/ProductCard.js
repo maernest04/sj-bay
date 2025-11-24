@@ -7,6 +7,7 @@ import '../../styles/components/ProductCard.css';
 function ProductCard({ product }) {
     const { user } = useAuth();
     const { toggleFavorite, favorites, addToCart, removeProduct } = useApp();
+    const [isExpanded, setIsExpanded] = useState(false);
 
     // Is favorite status
     const isFavorite = favorites.includes(product.id);
@@ -24,8 +25,7 @@ function ProductCard({ product }) {
         }
     };
 
-    const [isExpanded, setIsExpanded] = useState(false);
-
+    // Used for setting description view limits
     const MAX_PREVIEW_LENGTH = 50;
     const fullDescription = product.description || '';
     const isLongDescription = fullDescription.length > MAX_PREVIEW_LENGTH;
