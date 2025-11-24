@@ -20,7 +20,7 @@ function ProductCard({ product }) {
     );
     // Is sold status
     const isSold = product.status === 'sold';
-    // Is in cart status
+    // Is in cart status so user cannot add more than once
     const isInCart = cart.some(item => item.id === product.id);
 
     const handleDelete = () => {
