@@ -9,7 +9,13 @@ const { db } = require("./config/firebase");
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:3000',  // Local dev
+    'https://sj-bay.vercel.app'  // Vercel domain for deployment
+  ],
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
