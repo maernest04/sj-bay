@@ -185,6 +185,12 @@ export function AppProvider({children}){
             return;
         }
 
+        const alreadyInCart = cart.some(item => item.id === product.id);
+        if(alreadyInCart) {
+            alert('Item is already in your cart');
+            return;
+        }
+
         try {
             const result = await cartAPI.addToCart(user.uid, product);
             setCart(prev => [...prev, {

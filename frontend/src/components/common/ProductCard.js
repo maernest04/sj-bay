@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useApp } from '../../contexts/AppContext';
+import { useNavigate } from 'react-router-dom';
 import '../../styles/components/ProductCard.css';
 
 function ProductCard({ product }) {
     const { user } = useAuth();
-    const { toggleFavorite, favorites, addToCart, removeProduct } = useApp();
+    const { toggleFavorite, favorites, addToCart, removeProduct, cart } = useApp();
     const [isExpanded, setIsExpanded] = useState(false);
+    const navigate = useNavigate();
 
     // Is favorite status
     const isFavorite = favorites.includes(product.id);
@@ -18,6 +20,8 @@ function ProductCard({ product }) {
     );
     // Is sold status
     const isSold = product.status === 'sold';
+    // Is in cart status
+    const isInCart = cart.some(item => item.id === product.id);
 
     const handleDelete = () => {
         if(window.confirm('Are you sure you want to delete this listing?')){
@@ -73,9 +77,15 @@ function ProductCard({ product }) {
                     {!isOwner && user && !isSold && (
                         <button
                             className="add-to-cart-btn"
-                            onClick={() => addToCart(product)}
+                            onClick={() => {
+                                if(isInCart) {
+                                    navigate('/cart');
+                                } else {
+                                    addToCart(product);
+                                }
+                            }}
                         >
-                            Add to Cart
+                            {isInCart ? 'In Cart' : 'Add to Cart'}
                         </button>
                     )}
                     {isOwner && (
