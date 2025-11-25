@@ -63,4 +63,4 @@ export const initialProducts = [
     }
 ];
 
-export const categories = ['All', 'Books', 'Electronics', 'Furniture', 'Stationery', 'Clothing', 'Other'];
+export const categories = ['All', 'Books', 'Electronics', 'Furniture', 'Stationery', 'Clothing', 'Housing', 'Other'];
