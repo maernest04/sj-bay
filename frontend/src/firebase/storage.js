@@ -6,6 +6,8 @@ import {
 } from 'firebase/storage';
 import { storage } from './config';
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+
 // Upload image to Firebase Storage
 export const uploadImage = async (file, userId) => {
     try {
@@ -14,7 +16,7 @@ export const uploadImage = async (file, userId) => {
         formData.append("image", file);
         formData.append("userId", userId);
 
-        const response = await fetch('http://localhost:5000/api/upload', {
+        const response = await fetch(`${API_BASE_URL}/upload`, {
             method: 'POST',
             body: formData,
         });
