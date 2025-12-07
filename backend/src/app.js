@@ -33,8 +33,8 @@ const cartRoute = require("./routes/cart");
 const purchaseRoutes = require('./routes/purchases');
 // Use routes
 app.use("/api/listings", listingsRoute);
-app.use("/api/users",usersRoute);
-app.use("/api/upload",uploadRoute);
+app.use("/api/users", usersRoute);
+app.use("/api/upload", uploadRoute);
 app.use("/api/favorites", favoritesRoute);
 app.use("/api/cart", cartRoute);
 app.use("/api/purchases", purchaseRoutes);
@@ -45,7 +45,7 @@ app.get("/api/test", (req, res) => {
 });
 
 // Start the server
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => console.log(`Backend running on port ${PORT}`));
 
 // Test Firebase connection

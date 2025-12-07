@@ -2,10 +2,10 @@
 
 // =============================================================================================
 // Uncomment this if using localhost
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'http://localhost:8000/api';
 
 // Uncomment this if using deployed version
-// const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+// const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api';
 //==============================================================================================
 
 // Products API module for Firebase
@@ -70,11 +70,11 @@ export const productsAPI = {
     createPurchase: async (purchaseData) => {
         return purchaseAPI.createPurchase(purchaseData);
     },
-    
+
     getPurchaseHistory: async (userId) => {
         return purchaseAPI.getPurchaseHistory(userId);
     },
-    
+
     getPurchaseHistoryByEmail: async (userEmail) => {
         return purchaseAPI.getPurchaseHistoryByEmail(userEmail);
     }
@@ -143,7 +143,7 @@ export const cartAPI = {
 export const purchaseAPI = {
     // Create a purchase record
     createPurchase: async (purchaseData) => {
-        try{
+        try {
             const response = await fetch(`${API_BASE_URL}/purchases`, {
                 method: 'POST',
                 headers: {
@@ -163,12 +163,12 @@ export const purchaseAPI = {
             throw error;
         }
     },
-    
+
     // Get user's purchase history by userId
     getPurchaseHistory: async (userId) => {
         try {
             const response = await fetch(`${API_BASE_URL}/purchases/user/${userId}`);
-            if(!response.ok) {
+            if (!response.ok) {
                 throw new Error('Failed to fetch purchase history');
             }
             return await response.json();
@@ -182,7 +182,7 @@ export const purchaseAPI = {
     getPurchaseHistoryByEmail: async (userEmail) => {
         try {
             const response = await fetch(`${API_BASE_URL}/purchases/email/${userEmail}`);
-            if(!response.ok){
+            if (!response.ok) {
                 throw new Error('Failed to fetch purchase history');
             }
             return await response.json();
